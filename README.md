@@ -6,7 +6,7 @@ state, and none of them touch your normal Chrome profile.
 
 Two commands:
 
-- `multi <url> [count]` opens the windows, tiled in a grid.
+- `spawn <url> [count]` opens the windows, tiled in a grid.
 - `killprofiles` closes all of them and deletes their profiles.
 
 ## Requirements
@@ -24,33 +24,25 @@ cd spawn-browsers
 source ~/.zshrc
 ```
 
-`install.sh` copies the two scripts into `~/scripts` and adds these lines to
+- `install.sh` copies the two scripts into `~/scripts` and adds these lines to
 `~/.zshrc` if they are not already there:
 
 ```zsh
-# multi chrome profile helpers
-alias multi='~/scripts/multi.sh'
+# spawn chrome profile helpers
+alias spawn='~/scripts/spawn.sh'
 alias killprofiles='~/scripts/kill-chrome-profiles.sh'
 ```
 
-It is safe to run again, which is also how you update after a `git pull`.
+- `source ~/.zshrc` loads the aliases into the current terminal (closing and opening a new terminal does the same thing, so you don’t need to load these aliases again in the future)
 
-### Manual install
-
-```zsh
-mkdir -p ~/scripts
-cp multi.sh kill-chrome-profiles.sh ~/scripts/
-chmod +x ~/scripts/multi.sh ~/scripts/kill-chrome-profiles.sh
-```
-
-Then add the two alias lines above to `~/.zshrc` and run `source ~/.zshrc`.
+- It is safe to run `./install.sh` again, which is also how you update after a `git pull` if there are future updates to this project.
 
 ## Usage
 
 Open 6 windows:
 
 ```zsh
-multi "https://example.com" 6
+spawn "https://example.com" 6
 ```
 
 Keep the quotes around the URL so the shell does not misread `?` or `&`. The
@@ -60,8 +52,8 @@ Run it again to add another batch. Windows from earlier runs stay open, and
 the new batch gets new profiles rather than reusing the ones already running:
 
 ```zsh
-multi "https://example.com" 6   # opens profiles 1-6
-multi "https://example.com" 6   # opens profiles 7-12
+spawn "https://example.com" 6   # opens profiles 1-6
+spawn "https://example.com" 6   # opens profiles 7-12
 ```
 
 Close everything and start clean:
@@ -75,7 +67,7 @@ killprofiles
 - Each window is launched with its own `--user-data-dir`, at
   `/tmp/chrome-profile-1`, `/tmp/chrome-profile-2`, and so on. Chrome treats
   each directory as a separate browser.
-- Before opening anything, `multi` checks which of those profiles already
+- Before opening anything, `spawn` checks which of those profiles already
   belong to a running Chrome and skips them.
 - The grid is sized from your main display: columns are the square root of the
   count, rounded up.
@@ -96,7 +88,7 @@ killprofiles
 
 ```zsh
 killprofiles
-rm ~/scripts/multi.sh ~/scripts/kill-chrome-profiles.sh
+rm ~/scripts/spawn.sh ~/scripts/kill-chrome-profiles.sh
 ```
 
-Then delete the three `multi chrome profile helpers` lines from `~/.zshrc`.
+Then delete the three `spawn chrome profile helpers` lines from `~/.zshrc`.

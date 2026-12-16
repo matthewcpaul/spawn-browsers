@@ -1,12 +1,12 @@
 #!/bin/zsh
-# usage: multi <url> [count]
+# usage: spawn <url> [count]
 # Each run opens a new batch of Chrome windows and leaves earlier batches running.
 # Profile directories already in use are skipped, so a second run does not attach
 # to the first round or open a second window in the same profile.
 URL="$1"; N="${2:-4}"
 
 if [[ -z $URL || ! $N == <-> || $N -lt 1 ]]; then
-  print -u2 'usage: multi <url> [count]'
+  print -u2 'usage: spawn <url> [count]'
   exit 1
 fi
 
